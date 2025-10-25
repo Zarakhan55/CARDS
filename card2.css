@@ -1,0 +1,172 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* BODY */
+body {
+  background: linear-gradient(to bottom right, #eaf4ec, #f8f5ef);
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 10px;
+  overflow-x: hidden;
+}
+
+/*  Fixed Typo: container */
+.conatiner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  max-width: 1200px;
+}
+
+/* CARD DESIGN */
+.cards {
+  background: #ffffffb3;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  width: 320px;
+  backdrop-filter: blur(6px);
+  transition: all 0.5s ease;
+  text-align: center;
+  position: relative;
+
+  /* Load animation */
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s ease forwards;
+}
+
+.cards:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.cards:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Hover Glow Animation */
+.cards:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 12px 25px rgba(46, 125, 50, 0.35);
+}
+
+/* IMAGE */
+.cards img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+  transition: transform 0.6s ease, filter 0.4s ease;
+}
+
+.cards:hover img {
+  transform: scale(1.08);
+  filter: brightness(1.1) saturate(1.2);
+}
+
+/* CARD CONTENT */
+.card-content {
+  padding: 20px;
+}
+
+.card-content h2 {
+  color: #2e7d32;
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.cards:hover .card-content h2 {
+  color: #388e3c;
+}
+
+.card-content p {
+  color: #4e4e4e;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 18px;
+  transition: transform 0.4s ease;
+}
+
+.cards:hover .card-content p {
+  transform: translateY(-3px);
+}
+
+/* BUTTON */
+button {
+  background-color: #81c784;
+  color: #fff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 25px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover {
+  background-color: #66bb6a;
+  transform: scale(1.06);
+  box-shadow: 0 0 12px rgba(102, 187, 106, 0.4);
+}
+
+/* Button Ripple Animation */
+button::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: all 0.6s ease;
+}
+
+button:hover::after {
+  width: 220%;
+  height: 220%;
+  opacity: 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 950px) {
+  .conatiner {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cards {
+    width: 90%;
+    max-width: 380px;
+  }
+}
+
+/* KEYFRAMES */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
